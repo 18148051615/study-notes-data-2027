@@ -1,28 +1,8 @@
 name: sync-notes-data
 on:
-  push:
-    paths:
-      - '.github/workflows/sync-notes.yml'
   workflow_dispatch:
-permissions:
-  contents: write
 jobs:
-  sync:
+  noop:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - name: Download notes parts
-        run: |
-          curl -fsSL https://api.pastes.dev/9D9pX4gMaY -o postnotes.part0.txt
-          curl -fsSL https://api.pastes.dev/ZwKcfC05sM -o postnotes.part1.txt
-          curl -fsSL https://api.pastes.dev/qDgr34ER4o -o postnotes.part2.txt
-          curl -fsSL https://api.pastes.dev/DqL6grv2sP -o postnotes.part3.txt
-          curl -fsSL https://api.pastes.dev/dObTKU2TN3 -o postnotes.part4.txt
-          curl -fsSL https://api.pastes.dev/O5VmzYRkdq -o index.json
-      - name: Commit updated notes data
-        run: |
-          git config user.name "notes-sync-bot"
-          git config user.email "notes-sync-bot@users.noreply.github.com"
-          git add postnotes.part*.txt index.json
-          git commit -m "Update AI notes data 2026-12-31" || echo "no changes"
-          git push
+      - run: echo noop
